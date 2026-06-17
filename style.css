@@ -3,135 +3,205 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: 'Poppins', sans-serif;
-    background-color: #ffffff;
-    color: #ffffff;
+    background-color: #f7f9f6;
+    overflow-x: hidden;
 }
 
-/* Seção do topo com a imagem carregada corretamente */
+/* Seção do topo */
 .hero-section {
     position: relative;
     width: 100%;
-    height: 75vh;
-    /* Ajustado para dar espaço ao bloco inferior na tela */
-    background-image: url('fundo.jpg');
+    height: 100vh;
+    background-image: url('fundo.JPG');
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     align-items: center;
+    justify-content: center;
 }
 
-/* Camada para melhorar o contraste da imagem */
 .hero-section .overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.35);
     z-index: 1;
 }
 
-/* Alinhamento dos textos internos */
 .hero-content {
     position: relative;
     z-index: 2;
     text-align: center;
     width: 100%;
-    height: 100%;
+    max-width: 900px;
+    padding: 0 20px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    padding: 0 20px;
 }
 
-/* Título Agrinho com fonte elegante */
 .main-title {
     font-family: 'Playfair Display', serif;
     font-size: 6rem;
     font-weight: 400;
     color: #ffffff;
-    margin-bottom: 60px;
-    letter-spacing: 1px;
-    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4);
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.6);
 }
 
-/* Subtítulo centralizado na imagem */
 .subtitle {
     font-size: 1.1rem;
     font-weight: 300;
     color: #ffffff;
-    letter-spacing: 0.5px;
-    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.6);
-    max-width: 800px;
+    margin-bottom: 50px;
+    text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.8);
+    max-width: 750px;
+    line-height: 1.6;
 }
 
-/* Seção Inferior: Divisão bicolor rigorosa */
+.scroll-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background-color: #ffffff;
+    color: #0b1109;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 2px solid transparent;
+}
+
+.scroll-btn:hover {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+}
+
+/* Seção de Transição Inferior */
 .content-section {
     width: 100%;
     background-color: #f7f9f6;
-    /* Fundo claro para o lado direito */
 }
 
 .container {
     display: flex;
     width: 100%;
-    min-height: 25vh;
+    min-height: 30vh;
 }
 
-/* Lado Esquerdo - Caixa Escura (Preto/Verde bem escuro do Canva) */
 .left-box {
     flex: 1.2;
-    /* Ligeiramente mais larga */
-    background-color: #0b1109;
-    padding: 40px 50px 40px 10%;
+    background-color: #0b1109; 
+    padding: 60px 50px 60px 10%;
     display: flex;
     align-items: center;
 }
 
 .left-box h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
+    font-size: 1.9rem;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.5;
     color: #ffffff;
 }
 
-/* Lado Direito - Texto Claro com fundo claro */
 .right-box {
     flex: 1;
     background-color: #f7f9f6;
-    padding: 40px 10% 40px 50px;
+    padding: 60px 10% 60px 50px;
     display: flex;
     align-items: center;
 }
 
 .right-box p {
-    font-family: 'Poppins', sans-serif;
     font-size: 1.3rem;
     color: #444444;
     font-weight: 300;
 }
 
-/* Ajustes para telas de celulares */
+/* Estilização da Nova Seção de Pilares */
+.pilares-section {
+    background-color: #f7f9f6;
+    padding: 100px 10%;
+    display: flex;
+    justify-content: center;
+}
+
+.cards-container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.card {
+    flex: 1;
+    background-color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    border: 1px solid rgba(11, 17, 9, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(11, 17, 9, 0.1);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #0b1109;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: #666666;
+    line-height: 1.6;
+}
+
+/* CLASSES DE ANIMAÇÃO COM JAVASCRIPT */
+/* O elemento começa invisível e deslocado para baixo */
+.card-animar {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* O JS adicionará essa classe quando o usuário rolar até ela */
+.card-animar.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Atrasos individuais para os cartões aparecerem um depois do outro */
+.card-animar:nth-child(2) { transition-delay: 0.2s; }
+.card-animar:nth-child(3) { transition-delay: 0.4s; }
+
+/* Responsividade */
 @media (max-width: 768px) {
-    .main-title {
-        font-size: 3.5rem;
-    }
-
-    .container {
-        flex-direction: column;
-    }
-
-    .left-box,
-    .right-box {
-        padding: 30px 20px;
-    }
+    .main-title { font-size: 3.5rem; }
+    .container, .cards-container { flex-direction: column; }
+    .left-box, .right-box { padding: 40px 20px; }
 }
