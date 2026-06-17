@@ -1,4 +1,4 @@
-/* Reset de estilos básicos */
+/* Reset padrão de margens */
 * {
     margin: 0;
     padding: 0;
@@ -8,115 +8,130 @@
 body {
     font-family: 'Poppins', sans-serif;
     background-color: #ffffff;
-    color: #333;
-    overflow-x: hidden;
+    color: #ffffff;
 }
 
-/* Seção do Topo com a imagem de fundo */
+/* Seção do topo com a imagem carregada corretamente */
 .hero-section {
     position: relative;
     width: 100%;
-    height: 85vh; /* Ocupa 85% da altura da tela */
+    height: 75vh;
+    /* Ajustado para dar espaço ao bloco inferior na tela */
     background-image: url('fundo.jpg');
     background-size: cover;
-    background-position: center;
+    background-position: center center;
+    background-repeat: no-repeat;
     display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    text-align: center;
 }
 
-/* Película escura suave para dar contraste ao texto branco */
+/* Camada para melhorar o contraste da imagem */
 .hero-section .overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.25);
+    background: rgba(0, 0, 0, 0.15);
     z-index: 1;
 }
 
-/* Conteúdo sobre a imagem */
+/* Alinhamento dos textos internos */
 .hero-content {
     position: relative;
     z-index: 2;
-    padding: 20px;
-    max-width: 900px;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
 }
 
-/* Título Principal "Agrinho" */
+/* Título Agrinho com fonte elegante */
 .main-title {
     font-family: 'Playfair Display', serif;
-    font-size: 5.5rem;
+    font-size: 6rem;
     font-weight: 400;
     color: #ffffff;
-    margin-bottom: 80px;
-    letter-spacing: 2px;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    margin-bottom: 60px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4);
 }
 
-/* Frase de efeito no centro da imagem */
+/* Subtítulo centralizado na imagem */
 .subtitle {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 300;
     color: #ffffff;
-    font-style: italic;
-    letter-spacing: 1px;
-    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.6);
+    max-width: 800px;
 }
 
-/* Seção inferior dividida em duas colunas */
+/* Seção Inferior: Divisão bicolor rigorosa */
 .content-section {
-    background-color: #0b160a; /* Tom verde escuro/preto conforme o Canva */
-    color: #ffffff;
-    padding: 60px 10%;
+    width: 100%;
+    background-color: #f7f9f6;
+    /* Fundo claro para o lado direito */
 }
 
 .container {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 50px;
+    width: 100%;
+    min-height: 25vh;
 }
 
-/* Coluna da esquerda (Texto em destaque) */
+/* Lado Esquerdo - Caixa Escura (Preto/Verde bem escuro do Canva) */
 .left-box {
-    flex: 1;
+    flex: 1.2;
+    /* Ligeiramente mais larga */
+    background-color: #0b1109;
+    padding: 40px 50px 40px 10%;
+    display: flex;
+    align-items: center;
 }
 
 .left-box h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    font-weight: 500;
+    font-size: 1.8rem;
+    font-weight: 400;
     line-height: 1.4;
     color: #ffffff;
 }
 
-/* Coluna da direita */
+/* Lado Direito - Texto Claro com fundo claro */
 .right-box {
     flex: 1;
+    background-color: #f7f9f6;
+    padding: 40px 10% 40px 50px;
+    display: flex;
+    align-items: center;
 }
 
 .right-box p {
+    font-family: 'Poppins', sans-serif;
     font-size: 1.3rem;
-    color: #bbbbbb;
+    color: #444444;
     font-weight: 300;
 }
 
-/* Responsividade para telas menores (Celulares) */
+/* Ajustes para telas de celulares */
 @media (max-width: 768px) {
     .main-title {
         font-size: 3.5rem;
-        margin-bottom: 40px;
-    }
-    
-    .subtitle {
-        font-size: 1rem;
     }
 
     .container {
         flex-direction: column;
-        gap: 30px;
+    }
+
+    .left-box,
+    .right-box {
+        padding: 30px 20px;
     }
 }
